@@ -17,8 +17,8 @@ Feature: Kiaq ERP Dashboard
     Then User should see the welcome greeting quick Analyze with AI card
     Then User should see all four financial summary cards
     And User should see the Earning Statistic summary cards
-    When  User selects "Monthly" from the Earning Statistic dropdown
-    Then the Earning Statistic filter should show "Monthly"
+    When  User selects "Weekly" from the Earning Statistic dropdown
+    Then the Earning Statistic filter should show "Weekly"
     And User should see Ledger,Revenue by module and AI Insights sections
     When User clicks on view all in AI Insights 
     Then User should be navigated to the AiOcr page

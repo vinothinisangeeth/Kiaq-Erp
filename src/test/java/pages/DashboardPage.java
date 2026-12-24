@@ -79,16 +79,16 @@ public class DashboardPage {
 	        public void enterDateRangeAndDone(String fromDateValue, String toDateValue) {
 
 	            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+	            JavascriptExecutor js=(JavascriptExecutor) driver;
 
 	            WebElement fromField = wait.until(ExpectedConditions.elementToBeClickable(fromDate));
 	            fromField.clear();
-	            fromField.sendKeys(fromDateValue);   
+	            fromField.sendKeys(fromDateValue);  
+	            fromField.sendKeys(Keys.TAB);
 	            System.out.println("From date: " + fromField.getAttribute("value"));
 	            WebElement toField = wait.until(ExpectedConditions.elementToBeClickable(toDate));
-	            toField.click();
-	            //toField.clear();
-	            toField.sendKeys(Keys.CONTROL,"a");
-	            toField.sendKeys(toDateValue);       
+	            js.executeScript("arguments[0].value=arguments[1];", toField,toDateValue);
+	           // toField.sendKeys(toDateValue);       
 	            System.out.println("To date: " + toField.getAttribute("value"));
 	            wait.until(ExpectedConditions.elementToBeClickable(doneBtn)).click();
 	        }
@@ -144,7 +144,7 @@ public class DashboardPage {
 	        	js.executeScript("arguments[0].scrollIntoView({block:'center'});", dropdown);
 	        	Select select =new Select(dropdown);
 	        	select.selectByVisibleText(period);
-	        	
+	        	        	
 	        }
 	        
 	        
